@@ -1,0 +1,31 @@
+#include <stdio.h>
+#include <string.h>
+
+struct EMPLOYEE {
+    char name[50];
+    char desig[30];
+    char gender;
+    char doj[15];
+    float salary;
+};
+
+int main() {
+    struct EMPLOYEE e[100];
+    int n, i, total, male=0, female=0, highsal=0, asst=0;
+    scanf("%d", &n);
+    for(i=0; i<n; i++) {
+        scanf("%s %s %c %s %f", e[i].name, e[i].desig, &e[i].gender, e[i].doj, &e[i].salary);
+    }
+    total = n;
+    for(i=0; i<n; i++) {
+        if(e[i].gender == 'M' || e[i].gender == 'm') male++;
+        else female++;
+        if(e[i].salary > 10000) highsal++;
+        if(strcmp(e[i].desig, "Asst") == 0 || strcmp(e[i].desig, "AsstManager") == 0) asst++;
+    }
+    printf("%d\n", total);
+    printf("%d %d\n", male, female);
+    printf("%d\n", highsal);
+    printf("%d\n", asst);
+    return 0;
+}
